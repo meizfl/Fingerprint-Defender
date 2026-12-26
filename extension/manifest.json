@@ -1,0 +1,73 @@
+{
+  "version": "1.0.5",
+  "manifest_version": 3,
+  "name": "Fingerprint Defender",
+  "description": "Helps protect against Canvas, AudioContext, Font, WebGL and WebGPU fingerprinting.",
+  "commands": {
+    "_execute_action": {}
+  },
+  "background": {
+    "service_worker": "background.js",
+    "scripts": [
+      "background.js"
+    ]
+  },
+  "permissions": [
+    "storage",
+    "contextMenus",
+    "notifications"
+  ],
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "Fingerprint Defender"
+  },
+  "content_scripts": [
+    {
+      "world": "MAIN",
+      "all_frames": true,
+      "matches": [
+        "*://*/*"
+      ],
+      "run_at": "document_start",
+      "match_origin_as_fallback": true,
+      "js": [
+        "protections/canvas.js",
+        "protections/audiocontext.js",
+        "protections/font.js",
+        "protections/webgl.js",
+        "protections/webgpu.js"
+      ]
+    },
+    {
+      "world": "ISOLATED",
+      "all_frames": true,
+      "matches": [
+        "*://*/*"
+      ],
+      "run_at": "document_start",
+      "match_origin_as_fallback": true,
+      "js": [
+        "relay.js"
+      ]
+    }
+  ],
+  "icons": {
+    "16": "icons/16.png",
+    "32": "icons/32.png",
+    "48": "icons/48.png",
+    "64": "icons/64.png",
+    "128": "icons/128.png"
+  },
+  "minimum_chrome_version": "121",
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "fingerprint-defender-unified@local.invalid",
+      "strict_min_version": "128.0",
+      "data_collection_permissions": {
+        "required": [
+          "none"
+        ]
+      }
+    }
+  }
+}

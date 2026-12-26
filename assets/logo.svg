@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-labelledby="title">
+  <title id="title">Fingerprint Defender</title>
+  <rect x="4" y="4" width="120" height="120" rx="28" fill="#10243a"/>
+  <path d="M64 19c15 10 29 13 40 14v29c0 25-16 40-40 50-24-10-40-25-40-50V33c11-1 25-4 40-14Z" fill="#163650" stroke="#73ebd2" stroke-width="5" stroke-linejoin="round"/>
+  <g fill="none" stroke="#f0fffc" stroke-width="4.5" stroke-linecap="round">
+    <path d="M43 49a28 28 0 0 1 43-1"/>
+    <path d="M39 65a25 25 0 0 1 50-1c0 5-1 10-3 15"/>
+    <path d="M45 77c3-4 4-8 4-13a15 15 0 0 1 30 0c0 8-2 16-6 23"/>
+    <path d="M54 85c3-5 5-12 5-21a5 5 0 0 1 10 0c0 10-2 20-7 28"/>
+  </g>
+</svg>

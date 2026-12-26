@@ -1,0 +1,8 @@
+:root {
+  color-scheme: light dark;
+  font: 14px system-ui, sans-serif;
+}
+body { min-width: 240px; margin: 16px; }
+h1 { font-size: 18px; margin: 0 0 12px; }
+ul { padding-inline-start: 20px; margin-bottom: 0; }
+li { margin-block: 4px; }
