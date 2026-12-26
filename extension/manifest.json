@@ -24,6 +24,16 @@
   "content_scripts": [
     {
       "world": "MAIN",
+      "matches": [
+        "https://browserleaks.com/chrome*"
+      ],
+      "run_at": "document_start",
+      "js": [
+        "protections/browserleaks-chrome.js"
+      ]
+    },
+    {
+      "world": "MAIN",
       "all_frames": true,
       "matches": [
         "*://*/*"
