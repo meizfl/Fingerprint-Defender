@@ -1,5 +1,5 @@
 {
-  "version": "1.0.5",
+  "version": "1.0.7",
   "manifest_version": 3,
   "name": "Fingerprint Defender",
   "description": "Helps protect against Canvas, AudioContext, Font, WebGL and WebGPU fingerprinting.",
@@ -69,5 +69,9 @@
         ]
       }
     }
+  },
+  "options_ui": {
+    "page": "options.html",
+    "open_in_tab": true
   }
 }

@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Settings · Fingerprint Defender</title>
+  <link rel="stylesheet" href="options.css">
+</head>
+<body>
+  <main>
+    <header class="page-header">
+      <img src="icons/64.png" width="56" height="56" alt="">
+      <div>
+        <h1>Fingerprint Defender</h1>
+        <p>Settings and information <span id="version"></span></p>
+      </div>
+    </header>
+
+    <section class="panel" aria-labelledby="settings-heading">
+      <h2 id="settings-heading">Settings</h2>
+      <label class="setting">
+        <span>
+          <strong>Desktop notifications</strong>
+          <small id="notification-description">Show a local notification when a page uses a protected browser API.</small>
+        </span>
+        <input id="notifications" type="checkbox" role="switch" aria-describedby="notification-description" disabled>
+      </label>
+      <p id="status" role="status" hidden></p>
+    </section>
+
+    <section class="panel" aria-labelledby="protection-heading">
+      <h2 id="protection-heading">Protection</h2>
+      <ul class="modules">
+        <li>
+          <div><h3>Canvas</h3><p>Varies a small number of pixels when a page reads or exports a canvas.</p></div>
+          <a href="https://webbrowsertools.com/canvas-fingerprint/" target="_blank" rel="noopener noreferrer" aria-label="Test Canvas">Test ↗</a>
+        </li>
+        <li>
+          <div><h3>AudioContext</h3><p>Adds a small variation to audio samples and frequency data.</p></div>
+          <a href="https://webbrowsertools.com/audiocontext-fingerprint/" target="_blank" rel="noopener noreferrer" aria-label="Test AudioContext">Test ↗</a>
+        </li>
+        <li>
+          <div><h3>Fonts</h3><p>Varies selected element dimensions used to infer installed fonts.</p></div>
+          <a href="https://webbrowsertools.com/font-fingerprint/" target="_blank" rel="noopener noreferrer" aria-label="Test Fonts">Test ↗</a>
+        </li>
+        <li>
+          <div><h3>WebGL</h3><p>Varies selected renderer identifiers and floating-point buffer data.</p></div>
+          <a href="https://webbrowsertools.com/webgl-fingerprint/" target="_blank" rel="noopener noreferrer" aria-label="Test WebGL">Test ↗</a>
+        </li>
+        <li>
+          <div><h3>WebGPU</h3><p>Varies selected GPU limits, clear colors and floating-point buffer data.</p></div>
+          <a href="https://webbrowsertools.com/webgpu-fingerprint/" target="_blank" rel="noopener noreferrer" aria-label="Test WebGPU">Test ↗</a>
+        </li>
+      </ul>
+      <p class="note">Protection applies on supported web pages. Graphics APIs depend on your browser settings and hardware.</p>
+    </section>
+
+    <section class="panel" aria-labelledby="about-heading">
+      <h2 id="about-heading">About</h2>
+      <p>Protection runs in your browser. The extension sends no telemetry and stores your notification preference locally.</p>
+      <nav class="resources" aria-label="Project resources">
+        <a href="https://github.com/meizfl/Fingerprint-Defender" target="_blank" rel="noopener noreferrer">Source code ↗</a>
+        <a href="https://github.com/meizfl/Fingerprint-Defender/blob/main/PRIVACY.md" target="_blank" rel="noopener noreferrer">Privacy policy ↗</a>
+        <a href="https://github.com/meizfl/Fingerprint-Defender/issues" target="_blank" rel="noopener noreferrer">Support ↗</a>
+      </nav>
+    </section>
+  </main>
+  <script src="notification-settings.js"></script>
+  <script src="options.js"></script>
+</body>
+</html>

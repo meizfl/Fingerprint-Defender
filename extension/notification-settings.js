@@ -25,3 +25,9 @@ notifications.addEventListener('change', async () => {
 });
 
 loadSetting().catch(showError);
+
+chrome.storage.onChanged.addListener((changes, area) => {
+  if (area === 'local' && changes.notification) {
+    notifications.checked = changes.notification.newValue ?? false;
+  }
+});

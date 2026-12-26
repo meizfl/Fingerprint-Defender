@@ -1,52 +1,31 @@
-// SPDX-License-Identifier: MPL-2.0
-{
-  const rand = {
-    "sign": function () {
-      return Math.random() < 0.5 ? -1 : 1;
-    },
-    "noise": function () {
-      const r = Math.random();
-      return r < 0.7 ? 0 : (r < 0.85 ? 1 : -1);
-    }
-  };
-  //
-  Object.defineProperty(HTMLElement.prototype, "offsetHeight", {
-    "get": new Proxy(Object.getOwnPropertyDescriptor(HTMLElement.prototype, "offsetHeight").get, {
-      apply(target, self, args) {
-        try {
-          const height = Math.floor(self.getBoundingClientRect().height);
-          const valid = height && rand.sign() === 1;
-          const result = valid ? height + rand.noise() : height;
-          //
-          if (valid && result !== height) {
-            window.postMessage("font-defender-alert", '*');
-          }
-          //
-          return Math.max(0, result);
-        } catch (e) {
-          //return Reflect.apply(target, self, args);
-        }
-      }
-    })
-  });
-  //
-  Object.defineProperty(HTMLElement.prototype, "offsetWidth", {
-    "get": new Proxy(Object.getOwnPropertyDescriptor(HTMLElement.prototype, "offsetWidth").get, {
-      apply(target, self, args) {
-        try {
-          const width = Math.floor(self.getBoundingClientRect().width);
-          const valid = width && rand.sign() === 1;
-          const result = valid ? width + rand.noise() : width;
-          //
-          if (valid && result !== width) {
-            window.postMessage("font-defender-alert", '*');
-          }
-          //
-          return Math.max(0, result);
-        } catch (e) {
-          //return Reflect.apply(target, self, args);
-        }
-      }
-    })
-  });
-}
+// SPDX-License-Identifier: GPL-3.0-only
+(() => {
+  const element = globalThis.HTMLElement?.prototype;
+  if (!element) return;
+
+  const seed = Math.floor(Math.random() * 0x100000000);
+
+  for (const [dimension, salt] of [
+    ['offsetWidth', 0x9e3779b9],
+    ['offsetHeight', 0x85ebca6b],
+  ]) {
+    const descriptor = Object.getOwnPropertyDescriptor(element, dimension);
+    if (!descriptor?.get || !descriptor.configurable) continue;
+
+    const measure = descriptor.get;
+    Object.defineProperty(element, dimension, {
+      ...descriptor,
+      get() {
+        const pixels = Reflect.apply(measure, this, []);
+        if (pixels <= 1) return pixels;
+
+        // Equal measurements in one document receive the same adjustment.
+        // Using the native offset first preserves layout and rounding semantics.
+        const mixed = Math.imul((seed ^ pixels) >>> 0, salt);
+        const adjustment = ((mixed >>> 24) % 3) - 1;
+        if (adjustment !== 0) window.postMessage('font-defender-alert', '*');
+        return pixels + adjustment;
+      },
+    });
+  }
+})();

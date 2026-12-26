@@ -1,8 +1,93 @@
 :root {
-  color-scheme: light dark;
-  font: 14px system-ui, sans-serif;
+  color-scheme: dark;
+  font: 14px/1.4 system-ui, sans-serif;
+  color: #edf4fb;
+  background: #101b28;
+  --surface: #172635;
+  --line: #2b3c4d;
+  --muted: #a7b9cc;
+  --accent: #73ebd2;
 }
-body { min-width: 240px; margin: 16px; }
-h1 { font-size: 18px; margin: 0 0 12px; }
-ul { padding-inline-start: 20px; margin-bottom: 0; }
-li { margin-block: 4px; }
+
+body { width: 292px; margin: 0; padding: 16px; }
+
+header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 16px;
+}
+
+h1 { margin: 0; font-size: 17px; font-weight: 680; letter-spacing: -0.02em; }
+
+.notification-setting {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 12px;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  background: var(--surface);
+  cursor: pointer;
+}
+
+#notifications {
+  appearance: none;
+  position: relative;
+  box-sizing: border-box;
+  width: 36px;
+  height: 22px;
+  margin: 0;
+  border: 1px solid #6f8397;
+  border-radius: 12px;
+  background: #33475b;
+  cursor: pointer;
+}
+
+#notifications::after {
+  content: "";
+  position: absolute;
+  inset: 3px auto auto 3px;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: #edf4fb;
+}
+
+#notifications:checked { background: var(--accent); border-color: var(--accent); }
+#notifications:checked::after { left: 17px; background: #10243a; }
+#notifications:disabled { opacity: 0.6; cursor: default; }
+
+nav { margin-top: 16px; }
+h2 { margin: 0 0 7px; color: var(--muted); font-size: 12px; font-weight: 650; }
+ul { list-style: none; margin: 0; padding: 0; border: 1px solid var(--line); border-radius: 9px; }
+li + li { border-top: 1px solid var(--line); }
+
+a {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 7px 12px;
+  color: inherit;
+  text-decoration: none;
+}
+
+a::after { content: "↗" / ""; color: var(--accent); font-size: 12px; }
+a:hover { background: var(--surface); }
+a:focus-visible, #notifications:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+#status { margin: 8px 0 0; color: #ffc0ad; font-size: 12px; }
+
+.settings-link {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  margin-left: auto;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  color: var(--accent);
+  font-size: 19px;
+  line-height: 1;
+}
+.settings-link::after { content: none; }

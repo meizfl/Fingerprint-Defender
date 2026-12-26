@@ -21,6 +21,6 @@ Desktop notifications are off by default. Enable them in the toolbar popup to re
 
 ## License and credits
 
-The original work in this repository is licensed under the [GNU General Public License v3.0](LICENSE). The AudioContext and Font modules include code adapted from Leonardo Compson's [AudioContext Fingerprint Defender](https://addons.mozilla.org/en-US/firefox/addon/audioctx-fingerprint-defender/) and [Font Fingerprint Defender](https://addons.mozilla.org/en-US/firefox/addon/font-fingerprint-defender/versions/). Their source files remain available under the [Mozilla Public License 2.0](LICENSES/MPL-2.0.txt), as indicated by their SPDX headers.
+Fingerprint Defender is licensed under the [GNU General Public License v3.0](LICENSE).
 
 The unified extension was inspired by the five independent [MyBrowserAddon Fingerprint Defender extensions](https://mybrowseraddon.com/).

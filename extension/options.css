@@ -1,0 +1,84 @@
+:root {
+  color-scheme: dark;
+  font: 15px/1.5 system-ui, sans-serif;
+  color: #edf4fb;
+  background: #101b28;
+  --surface: #172635;
+  --line: #304357;
+  --muted: #a7b9cc;
+  --accent: #73ebd2;
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; background: radial-gradient(ellipse at 18% 0, #1d3448, transparent 620px); }
+main { max-width: 760px; margin: auto; padding: 44px 24px; }
+
+.page-header { display: flex; align-items: center; gap: 16px; margin-bottom: 24px; }
+h1, h2, h3, p { margin: 0; }
+h1 { font-size: clamp(24px, 5vw, 33px); line-height: 1.15; letter-spacing: -0.035em; }
+.page-header p { color: var(--muted); margin-top: 5px; }
+h2 { font-size: 17px; }
+h3 { font-size: 14px; }
+
+.panel {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 18px 20px;
+}
+.panel + .panel { margin-top: 14px; }
+.panel > p, small, .modules p { color: var(--muted); }
+.panel > p { margin-top: 8px; }
+
+.setting { display: flex; gap: 16px; align-items: center; justify-content: space-between; margin-top: 12px; cursor: pointer; }
+.setting strong { display: block; font-size: 14px; }
+.setting small { display: block; margin-top: 3px; }
+
+#notifications {
+  appearance: none;
+  flex: 0 0 42px;
+  position: relative;
+  height: 24px;
+  margin: 0;
+  border: 1px solid #71869b;
+  border-radius: 20px;
+  background: #33475b;
+  cursor: pointer;
+}
+#notifications::after {
+  content: "";
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: #edf4fb;
+}
+#notifications:checked { background: var(--accent); border-color: var(--accent); }
+#notifications:checked::after { left: 21px; background: #10243a; }
+#notifications:disabled { opacity: 0.6; cursor: default; }
+#status { color: #ffc0ad; font-size: 13px; }
+
+.modules { list-style: none; margin: 8px 0 0; padding: 0; }
+.modules li { display: flex; gap: 12px; align-items: center; justify-content: space-between; padding: 10px 0; border-bottom: 1px solid var(--line); }
+.modules p, .note { font-size: 13px; }
+.modules p { margin-top: 2px; }
+
+a { color: var(--accent); }
+.modules a, .resources a {
+  border: 1px solid var(--line);
+  border-radius: 7px;
+  padding: 4px 8px;
+  text-decoration: none;
+  white-space: nowrap;
+  font-size: 13px;
+}
+a:hover { background: #22394a; }
+a:focus-visible, #notifications:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.resources { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+
+@media (max-width: 440px) {
+  main { padding: 24px 12px; }
+  .panel { padding: 14px; }
+}
